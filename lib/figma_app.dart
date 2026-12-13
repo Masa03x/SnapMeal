@@ -38,16 +38,16 @@ class PhotoSample {
 }
 
 const photos = <PhotoSample>[
-  PhotoSample('Kitchen groceries', 'assets/images/figma_groceries.jpg',
-    ['Chicken breast', 'Tomatoes', 'Spinach', 'Cheese', 'Onion']),
-  PhotoSample('Fresh ingredients', 'assets/images/figma_hero.jpg',
-    ['Tomatoes', 'Spinach', 'Garlic', 'Cheese']),
-  PhotoSample('Chicken & peppers', 'assets/images/mix_chicken.jpg',
-    ['Chicken breast', 'Tomatoes', 'Bell pepper', 'Onion']),
-  PhotoSample('Vegetable mix', 'assets/images/mix_veggies.jpg',
-    ['Broccoli', 'Tomatoes', 'Bell pepper', 'Onion']),
-  PhotoSample('Chicken & greens', 'assets/images/mix_green.jpg',
-    ['Chicken breast', 'Broccoli', 'Bell pepper', 'Onion']),
+  PhotoSample('Salmon & asparagus', 'assets/images/sample_salmon.jpg',
+    ['Salmon', 'Asparagus', 'Tomatoes', 'Lemon', 'Garlic', 'Dill']),
+  PhotoSample('Shrimp & courgette', 'assets/images/sample_shrimp.jpg',
+    ['Shrimp', 'Zucchini', 'Lemon', 'Chilli pepper', 'Garlic', 'Parsley']),
+  PhotoSample('Beef & vegetables', 'assets/images/sample_beef.jpg',
+    ['Ground beef', 'Tomatoes', 'Cheese', 'Lettuce', 'Bell pepper', 'Onion']),
+  PhotoSample('Tofu & vegetables', 'assets/images/sample_tofu.jpg',
+    ['Tofu', 'Broccoli', 'Carrots', 'Bell pepper', 'Mushrooms', 'Spring onion']),
+  PhotoSample('Chicken & potatoes', 'assets/images/sample_chicken.jpg',
+    ['Chicken thighs', 'Potatoes', 'Carrots', 'Onion', 'Garlic', 'Rosemary']),
 ];
 
 class SnapMealFlow extends StatefulWidget {
