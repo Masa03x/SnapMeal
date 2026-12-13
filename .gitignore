@@ -1,0 +1,17 @@
+# Flutter and Dart generated files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+*.log
+**/flutter_*.png
+# IDE and local operating system
+.idea/
+*.iml
+.DS_Store
+.vscode/
+# Do not exclude Flutter Android/iOS project source files.
