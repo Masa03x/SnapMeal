@@ -19,7 +19,7 @@ class SnapMealApp extends StatelessWidget {
       useMaterial3: true,
       scaffoldBackgroundColor: paper,
       colorScheme: ColorScheme.fromSeed(seedColor: forest),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: const AppBarThemeData(
         backgroundColor: paper,
         foregroundColor: forest,
         centerTitle: true,
