@@ -1,25 +1,36 @@
-# SnapMeal — Version 1 (sample photos)
+# SnapMeal — Version 1 (sample-photo user testing)
 
-Flutter implementation of the [SnapMeal Figma Make prototype](https://www.figma.com/make/4QlxH7rex187Sj99WbC0L0/SnapMeal-Prototype). This branch is a user-testing version, **not real ingredient recognition**.
+Flutter app based on the [SnapMeal Figma Make prototype](https://www.figma.com/make/4QlxH7rex187Sj99WbC0L0/SnapMeal-Prototype). This branch is a usability prototype, not automatic image recognition.
 
-## Included screens and images
+## What's included
 
-- Figma-inspired home screen with the original food hero image and recipe inspiration cards.
-- All four local recipe images: pasta, rice bowl, omelette, and skillet.
-- Five original-style, **high-resolution multi-ingredient** sample photos: salmon, shrimp, beef, tofu and chicken with vegetables and herbs.
-- Camera-style sample selector → photo preview → **Add Another Photo** or **Find Ingredients**.
-- You can take **several simulated photos**, each depicting multiple ingredients, before reviewing the combined list.
-- Ingredient names from all selected photos are merged, with duplicates removed.
-- Users can add, edit and remove ingredients before getting matching recipe suggestions.
-- Recipe detail, cooking steps and cooking timer flow.
+- **Home screen:** the exact Italian food-spread photo supplied for the hero, re-exported at 1560 × 876 pixels to avoid the previous tiny-asset scaling. The original source was 780 × 438; enlarging does not recreate detail beyond that original.
+- **Five multi-ingredient sample photos:** salmon, shrimp, beef, tofu and chicken.
+- **Multiple-photo sessions:** select and add more than one sample before reviewing a combined, deduplicated ingredient list.
+- **Ingredient check:** add, edit and remove ingredients before suggestions.
+- **Ten new recipes** replacing the four original Figma recipes; two meal ideas per ingredient group.
+- **Ten recipe image files** with 1200 × 675 pixel exports, separate from the sample ingredient images.
+- **Recipe matching and filtering:** after a scan, show recipes that match at least one selected ingredient, rank by matches, and show missing ingredients. Browse mode still shows all ten.
+- **Cooking instructions and timers** in the existing Figma-inspired screen flow.
 
-All required image assets are committed under `assets/images/`. You **do not need to download images separately**.
+### Recipe groups
 
-## Run locally
+| Sample photo | New recipes |
+| --- | --- |
+| Salmon & asparagus | Lemon Dill Salmon & Asparagus; Tomato & Herb Salmon Traybake |
+| Shrimp & courgette | Chilli Garlic Shrimp & Courgette; Lemon & Parsley Shrimp Linguine |
+| Beef & vegetables | Beef & Bell Pepper Stir-Fry; Cheesy Beef & Pepper Skillet |
+| Tofu & vegetables | Tofu & Broccoli Vegetable Stir-Fry; Mushroom & Tofu Rice Bowl |
+| Chicken & potatoes | Rosemary Chicken & Roast Potatoes; Chicken & Vegetable Rice Bowl |
 
-Make sure your local branch is `version1-sample-photos` and that no unfinished rebase is in progress. Back up or stash local edits before pulling.
+The meal photos are illustrative examples assembled from generated photography and available project imagery. A few have been cropped and upscaled, so image dimensions alone do not guarantee genuine photographic detail. In particular, some tofu and beef dishes use illustrative images rather than an exact photograph of every cooked ingredient. They can be replaced individually later.
+
+## How to run on your Mac
+
+First make sure no Git rebase is running and local changes are saved or stashed.
 
 ```bash
+git switch version1-sample-photos
 git fetch origin
 git pull --ff-only origin version1-sample-photos
 flutter pub get
@@ -28,23 +39,32 @@ flutter test
 flutter run
 ```
 
-If `android/` or `ios/` are absent in a new clone, first run:
+If you cloned a brand-new repository without the Flutter platform folders, run:
 
 ```bash
 flutter create . --project-name snapmeal --platforms=ios,android
 ```
 
-After pulling changed assets, **stop and restart the running Flutter app** rather than relying on hot reload. If it still displays old images, use `flutter clean`, then `flutter pub get` and `flutter run`.
+After updating image assets, **stop and restart the app**. If old images persist:
 
-## Important limitations
+```bash
+flutter clean
+flutter pub get
+flutter run
+```
 
-The five scenes are prerecorded sample images. The five sample scenes are generated photographs styled after the original Figma ingredient flat-lay, each with a predefined list of the ingredients actually visible in it. The app does **not** operate the camera, identify ingredients with an AI model, estimate quantities or judge food safety. Ingredients are assigned to each sample image in code and can be corrected by users. Recipes are stored locally; no database or cloud backend is necessary for this version.
+All assets are in `assets/images/` and registered by `pubspec.yaml`. You do not need a separate ZIP.
 
-## Project structure
+## Key files
 
-- `lib/main.dart` launches the redesigned interface.
-- `lib/figma_app.dart` contains the UI and navigation for the testing version.
-- `lib/figma_data.dart` defines recipe data and ingredient matching.
-- `test/` includes recipe matching and photo/asset checks.
+- `lib/main.dart`: app entry point.
+- `lib/figma_app.dart`: screens, photo selection and navigation.
+- `lib/figma_data.dart`: ten recipe definitions and ingredient matching.
+- `test/figma_matching_test.dart`: recipe matching, filters and full matches per sample.
+- `test/sample_photos_test.dart`: photo mappings and asset references.
 
-The original high-resolution Figma images can be used to replace the compressed repository preview assets later if sharper photography is needed. Flutter execution still needs verification on a Mac with a Flutter SDK.
+## Scope of this version
+
+The image contents and ingredient lists are predefined for user testing. This version does **not** operate the camera, identify ingredients with an AI model, estimate food freshness, guarantee dietary suitability, or verify food safety. Match suggestions are ingredient-name comparisons only. Cook meat, poultry and seafood safely.
+
+The implementation has been checked at the GitHub file/reference level. `flutter analyze` and `flutter test` must be run on a machine with the Flutter SDK; they have not been executed in this environment.
