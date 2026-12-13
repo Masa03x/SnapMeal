@@ -38,12 +38,16 @@ class PhotoSample {
 }
 
 const photos = <PhotoSample>[
-  PhotoSample('Groceries', 'assets/images/figma_groceries.jpg', figmaIngredients),
-  PhotoSample('Tomato', 'assets/images/tomato.jpg', ['Tomatoes']),
-  PhotoSample('Broccoli', 'assets/images/broccoli.jpg', ['Broccoli']),
-  PhotoSample('Chicken', 'assets/images/chicken.jpg', ['Chicken breast']),
-  PhotoSample('Pepper', 'assets/images/pepper.jpg', ['Bell pepper']),
-  PhotoSample('Onion', 'assets/images/onion.jpg', ['Onion']),
+  PhotoSample('Kitchen groceries', 'assets/images/figma_groceries.jpg',
+    ['Chicken breast', 'Tomatoes', 'Spinach', 'Cheese', 'Onion']),
+  PhotoSample('Fresh ingredients', 'assets/images/figma_hero.jpg',
+    ['Tomatoes', 'Spinach', 'Garlic', 'Cheese']),
+  PhotoSample('Chicken & peppers', 'assets/images/mix_chicken.jpg',
+    ['Chicken breast', 'Tomatoes', 'Bell pepper', 'Onion']),
+  PhotoSample('Vegetable mix', 'assets/images/mix_veggies.jpg',
+    ['Broccoli', 'Tomatoes', 'Bell pepper', 'Onion']),
+  PhotoSample('Chicken & greens', 'assets/images/mix_green.jpg',
+    ['Chicken breast', 'Broccoli', 'Bell pepper', 'Onion']),
 ];
 
 class SnapMealFlow extends StatefulWidget {
@@ -56,6 +60,7 @@ class _SnapMealFlowState extends State<SnapMealFlow> {
   String screen = 'home', filter = 'All Meals', returnTo = 'home';
   bool hasScan = false;
   PhotoSample photo = photos.first;
+  List<PhotoSample> capturedPhotos = [];
   List<String> ingredients = [];
   SnapRecipe currentRecipe = figmaRecipes.first;
   int stepIndex = 0, remainingSeconds = 0;
@@ -71,12 +76,51 @@ class _SnapMealFlowState extends State<SnapMealFlow> {
     setState(() { screen = next; timerRunning = false; });
   }
 
-  void startSampleScan() {
+  void openCamera() {
+    scanner?.cancel();
+    setState(() {
+      photo = photos.first;
+      capturedPhotos = [];
+      ingredients = [];
+      hasScan = false;
+      screen = 'camera';
+    });
+  }
+
+  void addCurrentPhoto() {
+    if (!capturedPhotos.any((p) => p.label == photo.label)) {
+      capturedPhotos = [...capturedPhotos, photo];
+    }
+  }
+
+  void addAnotherPhoto() {
+    addCurrentPhoto();
+    final remaining = photos.where(
+      (p) => !capturedPhotos.any((taken) => taken.label == p.label),
+    ).toList();
+    if (remaining.isNotEmpty) photo = remaining.first;
+    navigate('camera');
+  }
+
+  void finishPhotoSession() {
+    if (capturedPhotos.isEmpty) return;
+    final collected = uniqueIngredients(
+      capturedPhotos.expand((p) => p.ingredients),
+    );
     navigate('scanning');
     scanner = Timer(const Duration(milliseconds: 1250), () {
       if (!mounted || screen != 'scanning') return;
-      setState(() { ingredients = List.of(photo.ingredients); screen = 'ingredients'; });
+      setState(() {
+        ingredients = collected;
+        hasScan = false;
+        screen = 'ingredients';
+      });
     });
+  }
+
+  void startSampleScan() {
+    addCurrentPhoto();
+    finishPhotoSession();
   }
 
   void openRecipe(SnapRecipe r, String from) {
@@ -244,7 +288,7 @@ class _SnapMealFlowState extends State<SnapMealFlow> {
         if (MediaQuery.sizeOf(context).width > 460)
           TextButton.icon(onPressed: () => navigate('home'),
             icon: const Icon(Icons.home_outlined, size: 18), label: const Text('Home')),
-        TextButton.icon(onPressed: () => navigate('camera'),
+        TextButton.icon(onPressed: openCamera,
           icon: const Icon(Icons.crop_free, size: 18),
           label: Text(MediaQuery.sizeOf(context).width < 580 ? 'Scan' : 'Scan ingredients')),
       ]),
@@ -288,7 +332,7 @@ class _SnapMealFlowState extends State<SnapMealFlow> {
                 style: TextStyle(color: Color(0xFFE0E7DC), fontSize: 14)),
               const SizedBox(height: 17),
               FilledButton.icon(
-                onPressed: () => navigate('camera'),
+                onPressed: openCamera,
                 style: FilledButton.styleFrom(backgroundColor: const Color(0xFFD8EDC7),
                   foregroundColor: dark),
                 icon: const Icon(Icons.camera_alt_outlined),
@@ -345,9 +389,12 @@ class _SnapMealFlowState extends State<SnapMealFlow> {
         const Positioned(top: 15, left: 17, child: Text('● SAMPLE PREVIEW',
           style: TextStyle(color: white, fontWeight: FontWeight.w800, fontSize: 11))),
       ])),
-      const Padding(padding: EdgeInsets.all(12),
-        child: Text('Take a clear picture of the ingredients you have.',
-          textAlign: TextAlign.center, style: TextStyle(color: white, fontSize: 12))),
+      Padding(padding: const EdgeInsets.all(12),
+        child: Text(capturedPhotos.isEmpty
+            ? 'Choose a photo of several ingredients, then tap the shutter.'
+            : '${capturedPhotos.length} photo(s) added. Take another or finish.',
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: white, fontSize: 12))),
       SizedBox(height: 78, child: ListView.separated(
         scrollDirection: Axis.horizontal, itemCount: photos.length,
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -367,6 +414,18 @@ class _SnapMealFlowState extends State<SnapMealFlow> {
           ),
         ),
       )),
+      if (capturedPhotos.isNotEmpty) ...[
+        const SizedBox(height: 5),
+        OutlinedButton.icon(
+          onPressed: finishPhotoSession,
+          icon: const Icon(Icons.check_circle_outline, size: 17),
+          label: Text('Review ${capturedPhotos.length} photo(s)'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: white,
+            side: const BorderSide(color: white),
+          ),
+        ),
+      ],
       const SizedBox(height: 12),
       InkWell(onTap: () => navigate('preview'), child: Container(
         width: 68, height: 68, padding: const EdgeInsets.all(6),
@@ -380,7 +439,7 @@ class _SnapMealFlowState extends State<SnapMealFlow> {
   Widget preview() => shell(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
     back('Back', () => navigate('camera')),
     intro('01 / ADD A PHOTO', 'Does this look right?',
-      'Make sure the ingredients you want to cook with are in the frame.'),
+      'Check the ingredients in this photo. You can add more photos before finding recipes.'),
     const SizedBox(height: 22),
     ClipRRect(borderRadius: BorderRadius.circular(20), child: photoAsset(photo.path, height: 395)),
     const SizedBox(height: 22),
@@ -389,8 +448,19 @@ class _SnapMealFlowState extends State<SnapMealFlow> {
         onPressed: () => navigate('camera'), icon: const Icon(Icons.refresh),
         label: const Text('Retake'))),
       const SizedBox(width: 12),
-      Expanded(child: action('Use This Photo', startSampleScan)),
+      Expanded(child: OutlinedButton.icon(
+        onPressed: addAnotherPhoto,
+        icon: const Icon(Icons.add_a_photo_outlined),
+        label: const Text('Add Another Photo'))),
     ]),
+    const SizedBox(height: 12),
+    action('Find Ingredients from All Photos', startSampleScan),
+    if (capturedPhotos.isNotEmpty) ...[
+      const SizedBox(height: 10),
+      Text('${capturedPhotos.length} photo(s) already added',
+        textAlign: TextAlign.center,
+        style: const TextStyle(color: muted)),
+    ],
   ]), width: 580);
 
   Widget scanning() => shell(Column(children: [
@@ -404,21 +474,27 @@ class _SnapMealFlowState extends State<SnapMealFlow> {
   ]), width: 580);
 
   Widget review() => shell(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-    back('Back to photo', () => navigate('preview')),
+    back('Back to photos', () => navigate('camera')),
     intro('02 / INGREDIENT CHECK', 'Here’s what we found!',
       'Check the list below. Remove anything that’s not there, and add anything we missed.'),
     const SizedBox(height: 22),
     panel(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(children: [
-        SizedBox(width: 90, height: 82,
-          child: ClipRRect(borderRadius: BorderRadius.circular(12), child: photoAsset(photo.path))),
-        const SizedBox(width: 13),
-        const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Your ingredient photo', style: TextStyle(color: dark, fontWeight: FontWeight.w800)),
-          Text('Sample photo · Please review',
-            style: TextStyle(color: muted, fontSize: 12)),
-        ])),
-      ]),
+      const Text('Your ingredient photos',
+        style: TextStyle(color: dark, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 5),
+      Text('${capturedPhotos.length} sample photo(s) · Please review',
+        style: const TextStyle(color: muted, fontSize: 12)),
+      const SizedBox(height: 11),
+      SizedBox(height: 92, child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: capturedPhotos.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 9),
+        itemBuilder: (_, index) => ClipRRect(
+          borderRadius: BorderRadius.circular(11),
+          child: SizedBox(width: 104,
+            child: photoAsset(capturedPhotos[index].path)),
+        ),
+      )),
       const Divider(height: 31, color: line),
       Row(children: [
         const Expanded(child: Text('Detected ingredients',
