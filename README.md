@@ -1,18 +1,14 @@
-# SnapMeal
+# SnapMeal — Version 1 (Figma design)
 
-SnapMeal is a Flutter mobile app concept that helps people turn ingredients they have into recipe ideas.
+This Flutter branch implements the layout and interaction flow from the [SnapMeal Figma Make prototype](https://www.figma.com/make/4QlxH7rex187Sj99WbC0L0/SnapMeal-Prototype).
 
-## Version 1 — Five sample photos
+The Figma-inspired interface includes: Home, ingredient camera, photo preview, scanning transition, ingredient review, meal matches, recipe detail, cooking mode and completion screen.
 
-This branch is the **user-testing prototype**. Users can select from five built-in ingredient photos: tomato, broccoli, chicken breast, bell pepper, and onion. They can add, edit and remove ingredients before seeing ten matching recipes. Matches are sorted by the number of available ingredients, and each recipe shows missing items and cooking steps.
-
-The sample images **do not perform automatic photo recognition**. A later branch can replace the photo source with a real camera/recognition workflow while keeping the ingredient review and recipe matching.
-
-## Running
-
-Flutter SDK and a simulator/device are required. If the cloned repository does not yet have platform folders, run:
+## Run locally
 
 ```bash
+git switch version1-sample-photos
+git pull --ff-only origin version1-sample-photos
 flutter create . --project-name snapmeal --platforms=ios,android
 flutter pub get
 flutter analyze
@@ -20,10 +16,19 @@ flutter test
 flutter run
 ```
 
-On an already initialized Flutter project, simply run `flutter pub get` and `flutter run` after pulling this branch.
+**Important:** The six Figma photos must be added as local assets under `assets/images/`, named:
+`figma_hero.jpg`, `figma_groceries.jpg`, `figma_pasta.jpg`, `figma_rice-bowl.jpg`, `figma_omelette.jpg`, and `figma_skillet.jpg`.
+They are bundled in the matching image-asset ZIP supplied in chat. Without these files Flutter shows image placeholders. They are intentionally not yet on this GitHub branch.
 
-This version stores recipes locally; it does not need a database, user accounts or an internet connection. Recipe suggestions are based on ingredient names only—not quantity, freshness, dietary requirements or food safety.
+## User-testing version
 
-## GitHub
+Camera page uses **built-in photos** for usability testing, including one sample groceries scene (with the same five default detected ingredients as the Figma prototype) and five individual ingredient photos. No real camera access, image detection or AI service is claimed.
 
-Keep new development on `version1-sample-photos`. The real-camera version should be developed on a **different branch** after testing this version.
+The recipe data and visual flow follow the Figma example. Meals are scored using local ingredient-name matching without requiring a database. The cooking steps and timers are interactive.
+
+## Notes
+
+- `lib/main.dart` launches `lib/figma_app.dart`.
+- `lib/figma_data.dart` contains the four Figma recipes and matching rules.
+- `test/figma_matching_test.dart` tests matching and filtering.
+- Run the app on your own machine to verify the visual match; the connected environment cannot run Flutter.
