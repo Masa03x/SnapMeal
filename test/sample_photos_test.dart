@@ -20,9 +20,10 @@ void main() {
       ...photos[2].ingredients,
     ]);
 
-    expect(ingredients, contains('Chicken breast'));
-    expect(ingredients, contains('Bell pepper'));
-    expect(ingredients, contains('Spinach'));
+    expect(ingredients, contains('Salmon'));
+    expect(ingredients, contains('Ground beef'));
+    expect(ingredients, contains('Tomatoes'));
+    expect(ingredients, contains('Asparagus'));
     expect(ingredients.map(ingredientKey).toSet().length, ingredients.length);
   });
 
