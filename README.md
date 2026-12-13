@@ -6,7 +6,7 @@ Flutter implementation of the [SnapMeal Figma Make prototype](https://www.figma.
 
 - Figma-inspired home screen with the original food hero image and recipe inspiration cards.
 - All four local recipe images: pasta, rice bowl, omelette, and skillet.
-- Five selectable **multi-ingredient** sample scenes.
+- Five original-style, **high-resolution multi-ingredient** sample photos: salmon, shrimp, beef, tofu and chicken with vegetables and herbs.
 - Camera-style sample selector → photo preview → **Add Another Photo** or **Find Ingredients**.
 - You can take **several simulated photos**, each depicting multiple ingredients, before reviewing the combined list.
 - Ingredient names from all selected photos are merged, with duplicates removed.
@@ -38,7 +38,7 @@ After pulling changed assets, **stop and restart the running Flutter app** rathe
 
 ## Important limitations
 
-The five scenes are prerecorded sample images. Three are composites of separate ingredient photos for testing multiple-ingredient interaction. The app does **not** operate the camera, identify ingredients with an AI model, estimate quantities or judge food safety. Ingredients are assigned to each sample image in code and can be corrected by users. Recipes are stored locally; no database or cloud backend is necessary for this version.
+The five scenes are prerecorded sample images. The five sample scenes are generated photographs styled after the original Figma ingredient flat-lay, each with a predefined list of the ingredients actually visible in it. The app does **not** operate the camera, identify ingredients with an AI model, estimate quantities or judge food safety. Ingredients are assigned to each sample image in code and can be corrected by users. Recipes are stored locally; no database or cloud backend is necessary for this version.
 
 ## Project structure
 
