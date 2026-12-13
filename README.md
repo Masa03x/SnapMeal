@@ -1,34 +1,50 @@
-# SnapMeal — Version 1 (Figma design)
+# SnapMeal — Version 1 (sample photos)
 
-This Flutter branch implements the layout and interaction flow from the [SnapMeal Figma Make prototype](https://www.figma.com/make/4QlxH7rex187Sj99WbC0L0/SnapMeal-Prototype).
+Flutter implementation of the [SnapMeal Figma Make prototype](https://www.figma.com/make/4QlxH7rex187Sj99WbC0L0/SnapMeal-Prototype). This branch is a user-testing version, **not real ingredient recognition**.
 
-The Figma-inspired interface includes: Home, ingredient camera, photo preview, scanning transition, ingredient review, meal matches, recipe detail, cooking mode and completion screen.
+## Included screens and images
+
+- Figma-inspired home screen with the original food hero image and recipe inspiration cards.
+- All four local recipe images: pasta, rice bowl, omelette, and skillet.
+- Five selectable **multi-ingredient** sample scenes.
+- Camera-style sample selector → photo preview → **Add Another Photo** or **Find Ingredients**.
+- You can take **several simulated photos**, each depicting multiple ingredients, before reviewing the combined list.
+- Ingredient names from all selected photos are merged, with duplicates removed.
+- Users can add, edit and remove ingredients before getting matching recipe suggestions.
+- Recipe detail, cooking steps and cooking timer flow.
+
+All required image assets are committed under `assets/images/`. You **do not need to download images separately**.
 
 ## Run locally
 
+Make sure your local branch is `version1-sample-photos` and that no unfinished rebase is in progress. Back up or stash local edits before pulling.
+
 ```bash
-git switch version1-sample-photos
+git fetch origin
 git pull --ff-only origin version1-sample-photos
-flutter create . --project-name snapmeal --platforms=ios,android
 flutter pub get
 flutter analyze
 flutter test
 flutter run
 ```
 
-**Important:** The six Figma photos must be added as local assets under `assets/images/`, named:
-`figma_hero.jpg`, `figma_groceries.jpg`, `figma_pasta.jpg`, `figma_rice-bowl.jpg`, `figma_omelette.jpg`, and `figma_skillet.jpg`.
-They are bundled in the matching image-asset ZIP supplied in chat. Without these files Flutter shows image placeholders. They are intentionally not yet on this GitHub branch.
+If `android/` or `ios/` are absent in a new clone, first run:
 
-## User-testing version
+```bash
+flutter create . --project-name snapmeal --platforms=ios,android
+```
 
-Camera page uses **built-in photos** for usability testing, including one sample groceries scene (with the same five default detected ingredients as the Figma prototype) and five individual ingredient photos. No real camera access, image detection or AI service is claimed.
+After pulling changed assets, **stop and restart the running Flutter app** rather than relying on hot reload. If it still displays old images, use `flutter clean`, then `flutter pub get` and `flutter run`.
 
-The recipe data and visual flow follow the Figma example. Meals are scored using local ingredient-name matching without requiring a database. The cooking steps and timers are interactive.
+## Important limitations
 
-## Notes
+The five scenes are prerecorded sample images. Three are composites of separate ingredient photos for testing multiple-ingredient interaction. The app does **not** operate the camera, identify ingredients with an AI model, estimate quantities or judge food safety. Ingredients are assigned to each sample image in code and can be corrected by users. Recipes are stored locally; no database or cloud backend is necessary for this version.
 
-- `lib/main.dart` launches `lib/figma_app.dart`.
-- `lib/figma_data.dart` contains the four Figma recipes and matching rules.
-- `test/figma_matching_test.dart` tests matching and filtering.
-- Run the app on your own machine to verify the visual match; the connected environment cannot run Flutter.
+## Project structure
+
+- `lib/main.dart` launches the redesigned interface.
+- `lib/figma_app.dart` contains the UI and navigation for the testing version.
+- `lib/figma_data.dart` defines recipe data and ingredient matching.
+- `test/` includes recipe matching and photo/asset checks.
+
+The original high-resolution Figma images can be used to replace the compressed repository preview assets later if sharper photography is needed. Flutter execution still needs verification on a Mac with a Flutter SDK.
